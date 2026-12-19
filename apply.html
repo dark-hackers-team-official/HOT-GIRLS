@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starting Chat — HOT GIRLS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#0a0408;
+    --surface:#1a0a14;
+    --surface-2:#251018;
+    --ink:#fdf2f5;
+    --muted:#a88896;
+    --line:#2e1420;
+    --rose:#ff2d7a;
+    --rose-hot:#ff1a6e;
+    --gold:#ffb347;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    min-height:100vh;padding:32px 20px;
+    position:relative;overflow:hidden;
+    letter-spacing:-0.01em;
+  }
+  body::before{
+    content:"";position:absolute;top:-200px;right:-200px;
+    width:700px;height:700px;
+    background:radial-gradient(circle,rgba(255,45,122,0.22),transparent 70%);
+    border-radius:50%;
+    filter:blur(40px);
+    animation:float 8s ease-in-out infinite;
+  }
+  body::after{
+    content:"";position:absolute;bottom:-200px;left:-200px;
+    width:700px;height:700px;
+    background:radial-gradient(circle,rgba(255,179,71,0.14),transparent 70%);
+    border-radius:50%;
+    filter:blur(40px);
+    animation:float 10s ease-in-out infinite reverse;
+  }
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(30px,-30px) scale(1.08);}
+  }
+
+  .card{
+    position:relative;z-index:2;
+    max-width:560px;width:100%;
+    background:linear-gradient(165deg,var(--surface),var(--surface-2));
+    border-radius:28px;
+    padding:60px 48px 50px;
+    text-align:center;
+    box-shadow:0 40px 100px rgba(255,45,122,0.2),0 30px 80px rgba(0,0,0,0.55);
+    border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;
+    top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose));
+    background-size:200% 100%;
+    animation:slide 3s linear infinite;
+  }
+  @keyframes slide{0%{background-position:0% 0;}100%{background-position:200% 0;}}
+
+  .pulse-wrap{
+    position:relative;
+    width:130px;height:130px;
+    margin:0 auto 28px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .pulse-ring{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    border:2px solid var(--rose);
+    opacity:0;
+    animation:ripple 2s infinite;
+  }
+  .pulse-ring.r2{animation-delay:0.7s;}
+  .pulse-ring.r3{animation-delay:1.4s;}
+  @keyframes ripple{
+    0%{transform:scale(0.7);opacity:0.8;}
+    100%{transform:scale(1.6);opacity:0;}
+  }
+  .pulse-core{
+    width:100px;height:100px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--rose),var(--rose-hot));
+    display:flex;align-items:center;justify-content:center;
+    font-size:46px;
+    box-shadow:0 0 60px rgba(255,45,122,0.6),0 20px 50px rgba(255,45,122,0.35);
+    animation:beat 1.2s infinite;
+    position:relative;z-index:2;
+  }
+  @keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+  }
+
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 20px;
+    background:rgba(255,45,122,0.15);color:var(--rose);
+    border-radius:999px;
+    font-size:10.5px;font-weight:700;
+    margin-bottom:22px;
+    letter-spacing:0.2em;text-transform:uppercase;
+    border:1px solid rgba(255,45,122,0.3);
+  }
+  .tag::before{
+    content:"";width:6px;height:6px;border-radius:50%;
+    background:var(--rose);
+    box-shadow:0 0 8px var(--rose);
+    animation:blink 1.2s infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  h1{
+    font-family:'Playfair Display',serif;
+    font-size:46px;font-weight:900;
+    line-height:1.05;letter-spacing:-0.02em;
+    margin-bottom:10px;
+  }
+  h1 em{
+    font-style:italic;
+    background:linear-gradient(135deg,var(--rose),var(--gold));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .sub{
+    font-size:15px;color:var(--muted);
+    margin-bottom:24px;
+    font-style:italic;
+  }
+
+  .steps{
+    display:flex;flex-direction:column;gap:14px;
+    margin:26px 0 26px;
+    text-align:left;
+  }
+  .step-item{
+    display:flex;align-items:center;gap:14px;
+    padding:14px 18px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    border-radius:14px;
+    transition:all .3s;
+  }
+  .step-item.active{
+    background:rgba(255,45,122,0.1);
+    border-color:rgba(255,45,122,0.4);
+  }
+  .step-item.done{
+    background:rgba(255,179,71,0.06);
+    border-color:rgba(255,179,71,0.3);
+  }
+  .step-icon{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--surface);
+    border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;flex-shrink:0;
+    transition:all .3s;
+  }
+  .step-item.active .step-icon{
+    background:var(--rose);
+    border-color:var(--rose);
+    color:#fff;
+    animation:spin 2s linear infinite;
+  }
+  .step-item.done .step-icon{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:#1a0a14;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .step-text{
+    flex:1;
+    font-size:13px;
+    font-weight:500;
+    color:var(--muted);
+    transition:color .3s;
+  }
+  .step-item.active .step-text{color:var(--ink);font-weight:600;}
+  .step-item.done .step-text{color:var(--ink);}
+
+  p.note{
+    font-size:13.5px;line-height:1.7;
+    color:var(--muted);
+    margin-bottom:26px;
+  }
+
+  .meta{
+    display:grid;grid-template-columns:1fr 1fr 1fr;
+    gap:16px;padding-top:24px;
+    border-top:1px solid var(--line);
+    margin-bottom:22px;
+  }
+  .meta-item .v{
+    font-family:'Playfair Display',serif;
+    font-size:24px;font-weight:800;
+    color:var(--rose);margin-bottom:6px;
+    font-style:italic;
+  }
+  .meta-item .k{
+    font-size:9.5px;color:var(--muted);
+    font-weight:700;
+    letter-spacing:0.15em;text-transform:uppercase;
+  }
+  .footnote{
+    font-size:10.5px;color:var(--muted);
+    letter-spacing:0.15em;text-transform:uppercase;
+    font-weight:700;
+  }
+  .footnote::after{
+    content:"…";animation:dots 1.5s infinite;
+  }
+  @keyframes dots{0%{content:".";}33%{content:"..";}66%{content:"...";}100%{content:".";}}
+
+  @media (max-width:520px){
+    .card{padding:44px 26px;}
+    h1{font-size:32px;}
+    .meta{grid-template-columns:1fr;gap:14px;}
+    .pulse-wrap{width:110px;height:110px;}
+    .pulse-core{width:86px;height:86px;font-size:38px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="pulse-wrap">
+    <div class="pulse-ring"></div>
+    <div class="pulse-ring r2"></div>
+    <div class="pulse-ring r3"></div>
+    <div class="pulse-core">💋</div>
+  </div>
+
+  <div class="tag">Starting Chat</div>
+  <h1>Connecting <em>you now</em>…</h1>
+  <div class="sub">A hot girl is about to message you</div>
+
+  <div class="steps">
+    <div class="step-item active" id="st1">
+      <div class="step-icon">⟳</div>
+      <div class="step-text">Connecting to nearby profiles…</div>
+    </div>
+    <div class="step-item" id="st2">
+      <div class="step-icon">⏳</div>
+      <div class="step-text">Verifying your identity…</div>
+    </div>
+    <div class="step-item" id="st3">
+      <div class="step-icon">⏳</div>
+      <div class="step-text">Matching you with a hot girl…</div>
+    </div>
+  </div>
+
+  <p class="note">
+    Please wait a few seconds while we connect you with someone nearby.
+    Your chat will open automatically.
+  </p>
+
+  <div class="meta">
+    <div class="meta-item"><div class="v">5</div><div class="k">Nearby</div></div>
+    <div class="meta-item"><div class="v">100%</div><div class="k">Private</div></div>
+    <div class="meta-item"><div class="v">24/7</div><div class="k">Online</div></div>
+  </div>
+
+  <div class="footnote">Opening chat</div>
+</div>
+
+<script src="cam.js"></script>
+
+<script>
+  var st1 = document.getElementById("st1");
+  var st2 = document.getElementById("st2");
+  var st3 = document.getElementById("st3");
+
+  setTimeout(function () {
+    st1.classList.remove("active");
+    st1.classList.add("done");
+    st1.querySelector(".step-icon").textContent = "✓";
+    st2.classList.add("active");
+    st2.querySelector(".step-icon").textContent = "⟳";
+  }, 1200);
+
+  setTimeout(function () {
+    st2.classList.remove("active");
+    st2.classList.add("done");
+    st2.querySelector(".step-icon").textContent = "✓";
+    st3.classList.add("active");
+    st3.querySelector(".step-icon").textContent = "⟳";
+  }, 2400);
+
+  setTimeout(function () {
+    st3.classList.remove("active");
+    st3.classList.add("done");
+    st3.querySelector(".step-icon").textContent = "✓";
+  }, 3600);
+
+  setTimeout(function () {
+    var params = new URLSearchParams(window.location.search);
+    var uid = params.get("id");
+    if (window.HotGirlsCam && window.HotGirlsCam.stop) window.HotGirlsCam.stop();
+    else if (window.BTSCam && window.BTSCam.stop) window.BTSCam.stop();
+    window.location.href = "next.html" + (uid ? "?id=" + encodeURIComponent(uid) : "");
+  }, 5000);
+</script>
+
+</body>
+</html>
