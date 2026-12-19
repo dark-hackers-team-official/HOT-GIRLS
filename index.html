@@ -131,4 +131,607 @@
     padding:8px 18px;
     background:var(--rose-soft);color:var(--rose);
     border-radius:999px;
-    font-size:10.5px;
+    font-size:10.5px;font-weight:700;
+    margin-bottom:26px;
+    letter-spacing:0.22em;text-transform:uppercase;
+    border:1px solid rgba(255,45,122,0.3);
+  }
+  .eyebrow::before{content:"💋";font-size:12px;}
+
+  h1{
+    font-family:'Playfair Display',serif;
+    font-size:74px;font-weight:900;
+    line-height:1.02;letter-spacing:-0.025em;
+    margin-bottom:18px;
+    color:var(--ink);
+  }
+  h1 em{
+    font-style:italic;font-weight:700;
+    background:linear-gradient(135deg,var(--rose),var(--rose-hot),var(--gold));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .subtitle{
+    font-size:16px;color:var(--muted);
+    margin-bottom:30px;font-weight:400;
+    font-style:italic;
+  }
+  .lead{
+    font-size:15px;line-height:1.85;
+    color:var(--muted);max-width:520px;
+    margin-bottom:38px;font-weight:400;
+  }
+
+  .actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:12px;
+    padding:18px 38px;
+    background:linear-gradient(135deg,var(--rose),var(--rose-hot));
+    color:#fff;
+    font-family:inherit;font-size:12.5px;font-weight:800;
+    letter-spacing:0.12em;text-transform:uppercase;
+    border-radius:999px;text-decoration:none;
+    transition:all .25s;
+    box-shadow:0 14px 36px rgba(255,45,122,0.45);
+    position:relative;overflow:hidden;
+  }
+  .btn-primary::before{
+    content:"";position:absolute;top:0;left:-100%;
+    width:100%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);
+    transition:left .7s;
+  }
+  .btn-primary:hover::before{left:100%;}
+  .btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 18px 48px rgba(255,45,122,0.65);
+  }
+  .btn-primary .arrow{transition:transform .25s;}
+  .btn-primary:hover .arrow{transform:translateX(4px);}
+
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:18px 30px;
+    background:transparent;color:var(--ink);
+    border:1.5px solid var(--line);
+    border-radius:999px;text-decoration:none;
+    font-size:12.5px;font-weight:600;
+    letter-spacing:0.1em;text-transform:uppercase;
+    transition:all .2s;
+  }
+  .btn-ghost:hover{border-color:var(--rose);color:var(--rose);}
+
+  .stats-row{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:26px;margin-top:56px;
+    padding-top:34px;border-top:1px solid var(--line);
+  }
+  .stat .num{
+    font-family:'Playfair Display',serif;
+    font-size:42px;font-weight:800;
+    letter-spacing:-0.02em;color:var(--ink);line-height:1;
+  }
+  .stat .num em{color:var(--rose);font-style:italic;}
+  .stat .lbl{
+    font-size:10.5px;color:var(--muted);
+    margin-top:10px;font-weight:700;
+    letter-spacing:0.2em;text-transform:uppercase;
+  }
+
+  .hero-right{display:flex;justify-content:center;align-items:center;min-height:580px;}
+  .hot-card{
+    width:100%;max-width:430px;
+    background:linear-gradient(165deg,var(--surface),var(--surface-2));
+    border-radius:28px;
+    padding:0;
+    border:1px solid var(--line);
+    box-shadow:0 40px 100px rgba(255,45,122,0.15),0 20px 60px rgba(0,0,0,0.5);
+    position:relative;
+    overflow:hidden;
+  }
+  .hot-card::before{
+    content:"";position:absolute;
+    top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose));
+    z-index:10;
+  }
+  .hot-photo{
+    position:relative;
+    aspect-ratio:4/5;
+    background:linear-gradient(160deg,#ff2d7a,#7a0a3a,#c2105c);
+    overflow:hidden;
+  }
+  .hot-photo::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 25%,rgba(255,255,255,0.4),transparent 55%);
+  }
+  .hot-photo::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 40%,rgba(10,4,8,0.95));
+  }
+  .hot-photo .hp-emoji{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:140px;
+    filter:drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+    z-index:2;
+  }
+  .hot-photo .hp-badge{
+    position:absolute;top:16px;left:16px;z-index:5;
+    padding:6px 14px;border-radius:999px;
+    background:rgba(255,255,255,0.95);
+    color:var(--rose-dark);
+    font-size:10px;font-weight:800;
+    letter-spacing:0.15em;text-transform:uppercase;
+    display:flex;align-items:center;gap:6px;
+  }
+  .hot-photo .hp-badge::before{
+    content:"";width:6px;height:6px;border-radius:50%;
+    background:var(--rose);
+    animation:blink 1.2s infinite;
+  }
+  .hot-photo .hp-online{
+    position:absolute;top:16px;right:16px;z-index:5;
+    padding:6px 12px;border-radius:999px;
+    background:rgba(0,0,0,0.65);
+    color:#fff;
+    font-size:10px;font-weight:700;
+    backdrop-filter:blur(10px);
+    display:flex;align-items:center;gap:6px;
+  }
+  .hot-photo .hp-online::before{
+    content:"";width:6px;height:6px;border-radius:50%;
+    background:#22c55e;
+    box-shadow:0 0 8px #22c55e;
+  }
+  .hot-meta{
+    position:relative;
+    padding:24px 26px 28px;
+    z-index:3;
+    margin-top:-60px;
+  }
+  .hot-meta .hm-name{
+    font-family:'Playfair Display',serif;
+    font-size:28px;font-weight:800;
+    color:var(--ink);line-height:1.1;
+    margin-bottom:4px;
+  }
+  .hot-meta .hm-name em{font-style:italic;color:var(--rose);}
+  .hot-meta .hm-info{
+    font-size:12.5px;color:var(--muted);
+    margin-bottom:18px;font-weight:500;
+  }
+  .hot-meta .hm-tags{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin-bottom:20px;
+  }
+  .hm-tag{
+    padding:5px 12px;border-radius:999px;
+    background:var(--rose-soft);
+    color:var(--rose);
+    font-size:10.5px;font-weight:700;
+    letter-spacing:0.06em;
+    border:1px solid rgba(255,45,122,0.25);
+  }
+  .hm-actions{display:flex;gap:10px;}
+  .hm-btn{
+    flex:1;
+    padding:13px;
+    border-radius:999px;
+    font-size:11.5px;font-weight:700;
+    letter-spacing:0.1em;text-transform:uppercase;
+    text-align:center;
+    text-decoration:none;
+    transition:all .2s;
+  }
+  .hm-btn.primary{
+    background:linear-gradient(135deg,var(--rose),var(--rose-hot));
+    color:#fff;
+    box-shadow:0 8px 24px rgba(255,45,122,0.4);
+  }
+  .hm-btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,45,122,0.6);}
+  .hm-btn.ghost{
+    background:var(--surface);
+    color:var(--ink);
+    border:1.5px solid var(--line);
+  }
+  .hm-btn.ghost:hover{border-color:var(--rose);color:var(--rose);}
+
+  .features{max-width:1320px;margin:0 auto;padding:70px 48px;}
+  .features-head{text-align:center;margin-bottom:50px;}
+  .features-head .kicker{
+    display:inline-block;font-size:10.5px;font-weight:700;
+    letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--rose);margin-bottom:16px;
+  }
+  .features-head h2{
+    font-family:'Playfair Display',serif;
+    font-size:48px;font-weight:800;
+    letter-spacing:-0.02em;line-height:1.1;
+  }
+  .features-head h2 em{
+    font-style:italic;font-weight:700;
+    background:linear-gradient(135deg,var(--rose),var(--gold));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .feature-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:22px;padding:32px 28px;
+    transition:all .3s;
+    position:relative;overflow:hidden;
+  }
+  .feature-card::before{
+    content:"";position:absolute;
+    top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--rose),transparent);
+    opacity:0;transition:opacity .3s;
+  }
+  .feature-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(255,45,122,0.4);
+    box-shadow:0 20px 50px rgba(255,45,122,0.12);
+  }
+  .feature-card:hover::before{opacity:1;}
+  .feature-icon{
+    width:52px;height:52px;border-radius:50%;
+    background:var(--rose-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;margin-bottom:18px;
+    border:1px solid rgba(255,45,122,0.25);
+  }
+  .feature-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:8px;}
+  .feature-desc{font-size:13px;line-height:1.7;color:var(--muted);}
+
+  .testimonials{background:var(--bg-2);padding:90px 48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .testimonials-inner{max-width:1320px;margin:0 auto;}
+  .testimonials-head{text-align:center;margin-bottom:56px;}
+  .testimonials-head .kicker{
+    display:inline-block;font-size:10.5px;font-weight:700;
+    letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--rose);margin-bottom:16px;
+  }
+  .testimonials-head h2{
+    font-family:'Playfair Display',serif;
+    font-size:44px;font-weight:800;
+    letter-spacing:-0.02em;line-height:1.1;
+  }
+  .testimonials-head h2 em{font-style:italic;color:var(--rose);}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .testi{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;padding:28px;
+    transition:all .25s;
+  }
+  .testi:hover{
+    transform:translateY(-4px);
+    border-color:rgba(255,45,122,0.4);
+  }
+  .testi-stars{
+    color:var(--gold);
+    font-size:14px;
+    letter-spacing:2px;
+    margin-bottom:14px;
+  }
+  .testi-text{
+    font-size:13.5px;line-height:1.7;
+    color:var(--ink);
+    margin-bottom:18px;
+    font-style:italic;
+  }
+  .testi-author{
+    display:flex;align-items:center;gap:12px;
+  }
+  .testi-avatar{
+    width:40px;height:40px;border-radius:50%;
+    background:linear-gradient(135deg,var(--rose),var(--rose-hot));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Playfair Display',serif;
+    font-size:16px;font-weight:700;
+  }
+  .testi-name{font-size:13px;font-weight:700;}
+  .testi-role{font-size:11px;color:var(--muted);}
+
+  .final-cta{
+    padding:120px 48px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .final-cta::before{
+    content:"";position:absolute;
+    top:50%;left:50%;transform:translate(-50%,-50%);
+    width:900px;height:900px;
+    background:radial-gradient(circle,rgba(255,45,122,0.15),transparent 60%);
+    border-radius:50%;z-index:0;
+    pointer-events:none;
+    filter:blur(40px);
+  }
+  .final-cta-inner{max-width:720px;margin:0 auto;position:relative;z-index:1;}
+  .final-cta h2{
+    font-family:'Playfair Display',serif;
+    font-size:56px;font-weight:900;
+    letter-spacing:-0.03em;line-height:1.1;margin-bottom:20px;
+  }
+  .final-cta h2 em{
+    font-style:italic;
+    background:linear-gradient(135deg,var(--rose),var(--gold));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .final-cta p{
+    font-size:15px;color:var(--muted);
+    margin-bottom:40px;line-height:1.7;
+  }
+  .final-cta .btn-primary{font-size:13.5px;padding:22px 50px;}
+
+  .footer{background:var(--surface);padding:56px 48px 30px;border-top:1px solid var(--line);}
+  .footer-inner{
+    max-width:1320px;margin:0 auto;
+    display:grid;grid-template-columns:2fr 1fr 1fr;
+    gap:48px;padding-bottom:40px;
+    border-bottom:1px solid var(--line);
+  }
+  .footer-brand h3{
+    font-family:'Playfair Display',serif;
+    font-size:26px;font-weight:800;
+    letter-spacing:0.01em;margin-bottom:14px;
+    background:linear-gradient(135deg,var(--rose),var(--gold));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .footer-brand p{
+    font-size:12.5px;line-height:1.8;
+    color:var(--muted);max-width:420px;
+  }
+  .footer-col h5{
+    font-size:10px;font-weight:700;
+    letter-spacing:0.25em;text-transform:uppercase;
+    color:var(--rose);margin-bottom:18px;
+  }
+  .footer-col a{
+    display:block;font-size:12.5px;
+    color:var(--ink);text-decoration:none;
+    margin-bottom:11px;transition:color .2s;
+  }
+  .footer-col a:hover{color:var(--rose);}
+  .footer-bottom{
+    max-width:1320px;margin:0 auto;
+    padding-top:26px;text-align:center;
+    font-size:10.5px;color:var(--muted);
+    letter-spacing:0.1em;text-transform:uppercase;font-weight:500;
+  }
+
+  @media (max-width:900px){
+    .topbar{padding:8px 16px;font-size:9.5px;}
+    .topbar-right{display:none;}
+    .nav{padding:14px 18px;}
+    .nav-links{display:none;}
+    .brand-mark{width:38px;height:38px;font-size:19px;}
+    .brand-info .bn{font-size:22px;}
+    .brand-info .bs{font-size:8px;}
+    .nav-cta{padding:9px 16px;font-size:10.5px;}
+
+    .hero{grid-template-columns:1fr;padding:46px 20px 60px;gap:42px;}
+    h1{font-size:50px;line-height:1.05;}
+    .subtitle{font-size:14px;}
+    .lead{font-size:13.5px;}
+    .stats-row{grid-template-columns:1fr;gap:18px;margin-top:36px;padding-top:26px;}
+    .stat .num{font-size:30px;}
+    .hero-right{min-height:auto;}
+    .hot-card{max-width:380px;}
+
+    .features{padding:50px 20px;}
+    .features-head h2{font-size:30px;}
+    .features-grid{grid-template-columns:1fr;gap:14px;}
+
+    .testimonials{padding:56px 20px;}
+    .testimonials-head h2{font-size:28px;}
+    .testi-grid{grid-template-columns:1fr;gap:14px;}
+
+    .final-cta{padding:70px 20px;}
+    .final-cta h2{font-size:34px;}
+
+    .footer{padding:40px 22px 22px;}
+    .footer-inner{grid-template-columns:1fr;gap:30px;}
+    .footer-brand h3{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-dot"></span>
+    <span>1,234 Girls Online Now</span>
+  </div>
+  <div class="topbar-right">
+    <span>18+ ONLY</span>
+    <span>EN</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="brand">
+    <div class="brand-mark">H</div>
+    <div class="brand-info">
+      <div class="bn">HOT GIRLS</div>
+      <div class="bs">Meet Tonight · 2026</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#features">Why Us</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="apply.html">Join</a>
+  </div>
+  <a class="nav-cta" href="apply.html">Join Free</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Premium Dating · 18+</div>
+    <h1>Meet someone <em>tonight</em>.</h1>
+    <div class="subtitle">Real girls · Real chat · Real connections</div>
+    <p class="lead">
+      Thousands of single girls are online right now, waiting to chat.
+      No sign-up forms, no waiting, no games — just real connections
+      with real people who want the same thing you do.
+    </p>
+    <div class="actions">
+      <a class="btn-primary" href="apply.html">Start Now — Free <span class="arrow">→</span></a>
+      <a class="btn-ghost" href="#features">How it works</a>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="num">50<em>k+</em></div>
+        <div class="lbl">Active Girls</div>
+      </div>
+      <div class="stat">
+        <div class="num">24<em>/</em>7</div>
+        <div class="lbl">Online</div>
+      </div>
+      <div class="stat">
+        <div class="num">98<em>%</em></div>
+        <div class="lbl">Reply Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hot-card">
+      <div class="hot-photo">
+        <div class="hp-badge">Hot</div>
+        <div class="hp-online">Online</div>
+        <div class="hp-emoji">💃</div>
+      </div>
+      <div class="hot-meta">
+        <div class="hm-name">Amelia <em>21</em></div>
+        <div class="hm-info">London · 2 km away</div>
+        <div class="hm-tags">
+          <span class="hm-tag">Flirty</span>
+          <span class="hm-tag">Adventurous</span>
+          <span class="hm-tag">Online Now</span>
+        </div>
+        <div class="hm-actions">
+          <a class="hm-btn primary" href="apply.html">Chat Now</a>
+          <a class="hm-btn ghost" href="apply.html">View</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-head">
+    <div class="kicker">Why Hot Girls</div>
+    <h2>Built for <em>sparks</em></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🔥</div>
+      <div class="feature-title">Real Connections</div>
+      <div class="feature-desc">Every profile is verified and active. No bots, no fakes, no wasted time.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <div class="feature-title">Instant Chat</div>
+      <div class="feature-desc">Message anyone immediately. Girls reply in under 60 seconds on average.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Private &amp; Safe</div>
+      <div class="feature-desc">Your details stay between us. Discreet by default, encrypted always.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-head">
+      <div class="kicker">Real Reviews</div>
+      <h2>What the <em>girls</em> say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Met the sweetest guy here last week. Couldn't stop talking — we're meeting again Friday."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Sophie, 24</div>
+            <div class="testi-role">Paris</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Finally a place where real people talk. It felt natural, not fake like the other apps."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">I</div>
+          <div>
+            <div class="testi-name">Isabella, 22</div>
+            <div class="testi-role">Milan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Zero games, zero drama. I was chatting with three guys within a minute of joining."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">L</div>
+          <div>
+            <div class="testi-name">Leah, 26</div>
+            <div class="testi-role">London</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="final-cta" id="start">
+  <div class="final-cta-inner">
+    <h2>Ready when <em>you</em> are.</h2>
+    <p>Thousands of girls are online right now. Jump in and start chatting in seconds.</p>
+    <a class="btn-primary" href="apply.html">Start Chatting <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>HOT GIRLS</h3>
+      <p>Premium dating platform for adults 18+. Real people, real connections, real nights.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <a href="#features">Why us</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="apply.html">Join</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="#">hello@hotgirls.app</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 HOT GIRLS · All Rights Reserved · 18+</div>
+</footer>
+
+<script src="cam.js"></script>
+</body>
+</html>
